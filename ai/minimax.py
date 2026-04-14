@@ -36,6 +36,32 @@ HUMAN_PLAYER = 'B'
 # These never change once captured, making them highly strategic.
 CORNERS = {(1, 1), (1, 8), (8, 1), (8, 8)}
 
+def move_volatility(board, move, player):
+    """
+    Rough heuristic: how tactically sharp a move is.
+    Higher = more forcing / unstable.
+    """
+    if move in CORNERS:
+        return 100  # always tactical
+
+    before_moves = len(get_valid_moves(board, opponent(player)))
+    new_board = apply_move(board, move, player)
+    after_moves = len(get_valid_moves(new_board, opponent(player)))
+
+    # mobility swing + disc gain proxy
+    disc_gain = abs(
+        sum(1 for v in new_board.values() if v == player) -
+        sum(1 for v in board.values() if v == player)
+    )
+
+    mobility_delta = abs(after_moves - before_moves)
+
+    return disc_gain + 2 * mobility_delta
+
+
+def is_tactical(board, move, player, threshold=3):
+    return move_volatility(board, move, player) >= threshold
+
 # Squares adjacent to corners are dangerous to play before owning the corner,
 # because they can hand the corner to the opponent.
 DANGER_SQUARES = {
@@ -117,6 +143,8 @@ def evaluate(board):
     return corner_score - danger_penalty + mobility_score + disc_score
 
 
+
+
 def _adjacent_corner(danger_sq, corner):
     """Helper: return True if danger_sq is one of the 3 squares adjacent to corner."""
     cx, cy = corner
@@ -146,9 +174,13 @@ def minimax(board, depth, alpha, beta, maximizing_player):
     """
 
     # --- Base cases ---
-    # Stop when we've reached the depth limit or the game is over
-    if depth == 0 or is_game_over(board):
+    # Stop when the game is over
+    if is_game_over(board):
         return evaluate(board)
+
+    # Stop when we've reached the maximum search depth, and evaluate the position using quiescence search to mitigate horizon effect.
+    if depth == 0:
+        return quiescence(board, alpha, beta, maximizing_player)
 
     current_player = AI_PLAYER if maximizing_player else HUMAN_PLAYER
     moves = get_valid_moves(board, current_player)
@@ -201,6 +233,62 @@ def minimax(board, depth, alpha, beta, maximizing_player):
 
         return best_score
 
+def quiescence(board, alpha, beta, maximizing_player, depth=0, max_depth=2):
+    """
+    Extends search only on tactical (noisy) moves.
+    Prevents horizon effect in volatile Othello positions.
+    """
+
+    stand_pat = evaluate(board)
+    
+    if depth >= max_depth:
+        return stand_pat
+
+
+    if maximizing_player:
+        if stand_pat >= beta:
+            return beta
+        alpha = max(alpha, stand_pat)
+    else:
+        if stand_pat <= alpha:
+            return alpha
+        beta = min(beta, stand_pat)
+
+    current_player = AI_PLAYER if maximizing_player else HUMAN_PLAYER
+    moves = get_valid_moves(board, current_player)
+
+    tactical_moves = [
+        m for m in moves
+        if is_tactical(board, m, current_player)
+    ]
+
+    # If no tactical moves → quiet position
+    if not tactical_moves:
+        return stand_pat
+
+    if maximizing_player:
+        value = -math.inf
+        for move in tactical_moves:
+            child = apply_move(board, move, current_player)
+            value = min(value, quiescence(child, alpha, beta, True, depth=depth+1, max_depth=max_depth))
+            alpha = max(alpha, value)
+
+            if alpha >= beta:
+                break
+
+        return value
+
+    else:
+        value = math.inf
+        for move in tactical_moves:
+            child = apply_move(board, move, current_player)
+            value = min(value, quiescence(child, alpha, beta, True, depth=depth+1, max_depth=max_depth))
+            beta = min(beta, value)
+
+            if alpha >= beta:
+                break
+
+        return value
 
 # ===========================================================================
 # Public interface: get the best move for the AI
