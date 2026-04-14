@@ -233,7 +233,7 @@ def minimax(board, depth, alpha, beta, maximizing_player):
 
         return best_score
 
-def quiescence(board, alpha, beta, maximizing_player, depth=0, max_depth=2):
+def quiescence(board, alpha, beta, maximizing_player, depth=0, max_depth=3):
     """
     Extends search only on tactical (noisy) moves.
     Prevents horizon effect in volatile Othello positions.
@@ -270,7 +270,7 @@ def quiescence(board, alpha, beta, maximizing_player, depth=0, max_depth=2):
         value = -math.inf
         for move in tactical_moves:
             child = apply_move(board, move, current_player)
-            value = min(value, quiescence(child, alpha, beta, True, depth=depth+1, max_depth=max_depth))
+            value = max(value, quiescence(child, alpha, beta, False, depth+1, max_depth))
             alpha = max(alpha, value)
 
             if alpha >= beta:
@@ -282,7 +282,7 @@ def quiescence(board, alpha, beta, maximizing_player, depth=0, max_depth=2):
         value = math.inf
         for move in tactical_moves:
             child = apply_move(board, move, current_player)
-            value = min(value, quiescence(child, alpha, beta, True, depth=depth+1, max_depth=max_depth))
+            value = min(value, quiescence(child, alpha, beta, True, depth+1, max_depth))
             beta = min(beta, value)
 
             if alpha >= beta:
