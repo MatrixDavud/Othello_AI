@@ -246,3 +246,131 @@ def get_best_move(board, depth=5):
         alpha = max(alpha, best_score)
 
     return best_move
+
+
+# ===========================================================================
+# Player-Agnostic Minimax (for training data generation)
+# ===========================================================================
+
+def get_best_move_for_player(board, player, depth=3):
+    """
+    Get best move using minimax for ANY player (not just AI).
+    
+    This is needed for training data generation where we simulate
+    both Black and White players using the same strategy.
+    
+    Parameters
+    ----------
+    board : dict
+        Current board state {(col, row): 'B'/'W'}
+    player : str
+        'W' (White) or 'B' (Black) — which player to find move for
+    depth : int
+        Minimax search depth (default: 3)
+    
+    Returns
+    -------
+    move : (int, int) or None
+        Best move for the player, or None if no legal moves
+    """
+    moves = get_valid_moves(board, player)
+    if not moves:
+        return None
+    
+    best_move = None
+    best_score = -math.inf
+    alpha = -math.inf
+    beta = math.inf
+    
+    for move in moves:
+        child_board = apply_move(board, move, player)
+        # After this player moves, it's opponent's turn (minimizing)
+        opponent_player = opponent(player)
+        score = minimax_for_player(child_board, depth - 1, alpha, beta, 
+                                   False, player)
+        
+        if score > best_score:
+            best_score = score
+            best_move = move
+        
+        alpha = max(alpha, best_score)
+    
+    return best_move
+
+
+def minimax_for_player(board, depth, alpha, beta, maximizing, perspective_player):
+    """
+    Minimax for any player (not just AI player White).
+    Evaluates position from perspective_player's viewpoint.
+    
+    Parameters
+    ----------
+    board : dict
+        Current board state
+    depth : int
+        Remaining search depth
+    alpha : float
+        Alpha for pruning
+    beta : float
+        Beta for pruning
+    maximizing : bool
+        True if it's perspective_player's turn, False if opponent's turn
+    perspective_player : str
+        'B' or 'W' — whose perspective to evaluate from
+    
+    Returns
+    -------
+    float
+        Evaluation score from perspective_player's viewpoint
+    """
+    # Base case: we've searched deep enough or game is over
+    if depth == 0 or is_game_over(board):
+        score = evaluate(board)
+        # Invert score if evaluating from Black's perspective
+        # (evaluate() is written from White's perspective)
+        if perspective_player == 'B':
+            score = -score
+        return score
+    
+    if maximizing:
+        # **perspective_player's turn** — they want to maximize
+        valid_moves = get_valid_moves(board, perspective_player)
+        
+        if not valid_moves:
+            # Must pass — opponent's turn next
+            opponent_player = opponent(perspective_player)
+            return minimax_for_player(board, depth, alpha, beta, False, 
+                                     perspective_player)
+        
+        max_eval = -math.inf
+        for move in valid_moves:
+            child_board = apply_move(board, move, perspective_player)
+            # Opponent plays next (minimizing)
+            eval_score = minimax_for_player(child_board, depth - 1, alpha, beta,
+                                          False, perspective_player)
+            max_eval = max(max_eval, eval_score)
+            alpha = max(alpha, eval_score)
+            if beta <= alpha:
+                break  # Beta cutoff
+        return max_eval
+    else:
+        # **Opponent's turn** — they want to minimize perspective_player's score
+        opponent_player = opponent(perspective_player)
+        valid_moves = get_valid_moves(board, opponent_player)
+        
+        if not valid_moves:
+            # Opponent must pass — back to perspective player
+            return minimax_for_player(board, depth, alpha, beta, True,
+                                     perspective_player)
+        
+        min_eval = math.inf
+        for move in valid_moves:
+            child_board = apply_move(board, move, opponent_player)
+            # Back to perspective_player (maximizing)
+            eval_score = minimax_for_player(child_board, depth - 1, alpha, beta,
+                                          True, perspective_player)
+            min_eval = min(min_eval, eval_score)
+            beta = min(beta, eval_score)
+            if beta <= alpha:
+                break  # Alpha cutoff
+        return min_eval
