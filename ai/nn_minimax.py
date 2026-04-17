@@ -24,7 +24,6 @@ from ai.nn_evaluate import evaluate_with_nn
 AI_PLAYER = 'W'
 HUMAN_PLAYER = 'B'
 
-
 # =========================================================================
 # Minimax with Alpha-Beta Pruning using Neural Network Evaluator
 # =========================================================================

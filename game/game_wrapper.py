@@ -62,6 +62,9 @@ def apply_move(board, move, player):
     -------
     new_board : dict  — updated board with the move applied and pieces flipped.
     """
+    if(move == None):
+        return board.copy()  # No move, return unchanged board
+
     new_board = board.copy()
 
     # Place the disc
