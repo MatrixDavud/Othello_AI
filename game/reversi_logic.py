@@ -13,7 +13,7 @@ Coordinates are 1-indexed: (1,1) is top-left, (8,8) is bottom-right.
 from collections import namedtuple
 
 # A GameState bundles together all information about the current position.
-# - to_move : 'B' or 'W' — whose turn it is
+# - to_move : 'B' or 'W' - whose turn it is
 # - utility : numeric score (used by the GUI for win/loss detection)
 # - board   : dict mapping (col, row) -> 'B' or 'W'
 # - moves   : list of legal (col, row) tuples for the player to_move

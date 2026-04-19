@@ -225,7 +225,7 @@ def main():
     """Run all tests."""
     print("\n" + "╔" + "=" * 68 + "╗")
     print("║" + " " * 68 + "║")
-    print("║" + "  REVERSI NN EVALUATION SYSTEM — COMPREHENSIVE TEST".center(68) + "║")
+    print("║" + "  REVERSI NN EVALUATION SYSTEM - COMPREHENSIVE TEST".center(68) + "║")
     print("║" + " " * 68 + "║")
     print("╚" + "=" * 68 + "╝\n")
 

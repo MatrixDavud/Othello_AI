@@ -1,11 +1,6 @@
-"""
-nn_utils.py
------------
-Utility functions for converting board states to neural network tensors.
+"""Convert board states to neural network tensors.
 
-This module provides functions to convert the game's board representation
-(plain dict: {(col, row): 'B'/'W'}) into tensor format suitable for
-neural network input.
+Converts game board dict {(col, row): 'B'/'W'} into tensor format for NN input.
 """
 
 import numpy as np
@@ -17,8 +12,8 @@ def board_to_numpy(board, dtype=np.float32):
     Convert board dict to a NumPy array.
 
     The board is represented as a (2, 8, 8) array:
-      - Channel 0: White pieces ('W') — 1.0 where White, 0.0 elsewhere
-      - Channel 1: Black pieces ('B') — 1.0 where Black, 0.0 elsewhere
+      - Channel 0: White pieces ('W') - 1.0 where White, 0.0 elsewhere
+      - Channel 1: Black pieces ('B') - 1.0 where Black, 0.0 elsewhere
 
     Parameters
     ----------
@@ -59,7 +54,7 @@ def board_to_tensor(board, device='cpu'):
 
     Returns
     -------
-    torch.Tensor of shape (1, 2, 8, 8) — batched single sample
+    torch.Tensor of shape (1, 2, 8, 8) - batched single sample
     """
     numpy_tensor = board_to_numpy(board)
     # Add batch dimension: (2, 8, 8) → (1, 2, 8, 8)

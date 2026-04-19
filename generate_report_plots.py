@@ -46,9 +46,7 @@ color_hm = '#2ca02c'       # Green
 color_nnm = '#d62728'      # Red
 color_random = '#9467bd'   # Purple
 
-# ============================================================================
-# PLOT 1: Training Loss Curves (Training vs Validation)
-# ============================================================================
+# Plot 1: Training Loss Curves (Training vs Validation)
 
 def plot_training_curves():
     """Generate loss curves showing training convergence."""
@@ -100,9 +98,7 @@ def plot_training_curves():
     plt.close()
 
 
-# ============================================================================
-# PLOT 2: NN vs Heuristic Evaluation Scatter Plot
-# ============================================================================
+# Plot 2: NN vs Heuristic Evaluation Scatter Plot
 
 def plot_evaluation_comparison():
     """Scatter plot comparing NN predictions vs heuristic evaluations."""
@@ -148,9 +144,7 @@ def plot_evaluation_comparison():
     plt.close()
 
 
-# ============================================================================
-# PLOT 3: Prediction Error Distribution
-# ============================================================================
+# Plot 3: Prediction Error Distribution
 
 def plot_error_distribution():
     """Histogram of prediction errors (residuals)."""
@@ -181,9 +175,7 @@ def plot_error_distribution():
     plt.close()
 
 
-# ============================================================================
-# PLOT 4: Inference Speed Comparison
-# ============================================================================
+# Plot 4: Inference Speed Comparison
 
 def plot_speed_comparison():
     """Bar chart comparing evaluation times across methods."""
@@ -225,9 +217,7 @@ def plot_speed_comparison():
     plt.close()
 
 
-# ============================================================================
-# PLOT 5: Win-Rate Comparison
-# ============================================================================
+# Plot 5: Win-Rate Comparison
 
 def plot_winrate_comparison():
     """Grouped bar chart showing win rates across matchups."""
@@ -275,9 +265,7 @@ def plot_winrate_comparison():
     plt.close()
 
 
-# ============================================================================
-# PLOT 6: Game Length Distribution (Before/After Bug Fix)
-# ============================================================================
+# Plot 6: Game Length Distribution (Before/After Bug Fix)
 
 def plot_game_length_distribution():
     """Histogram showing game length improvement after bug fix."""
@@ -325,9 +313,7 @@ def plot_game_length_distribution():
     plt.close()
 
 
-# ============================================================================
-# PLOT 7: Training Data Comparison
-# ============================================================================
+# Plot 7: Training Data Comparison
 
 def plot_training_data_impact():
     """Bar chart showing data generation improvements."""
@@ -375,9 +361,7 @@ def plot_training_data_impact():
     plt.close()
 
 
-# ============================================================================
-# PLOT 8: Depth vs Performance Trade-off
-# ============================================================================
+# Plot 8: Depth vs Performance Trade-off
 
 def plot_depth_performance():
     """Line plot showing win-rate vs search depth."""
@@ -430,9 +414,7 @@ def plot_depth_performance():
     plt.close()
 
 
-# ============================================================================
-# MAIN
-# ============================================================================
+# Main
 
 if __name__ == '__main__':
     print("=" * 70)

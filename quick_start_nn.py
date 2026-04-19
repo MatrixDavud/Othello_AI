@@ -214,7 +214,7 @@ def main():
 
     print("\n" + "╔" + "=" * 68 + "╗")
     print("║" + " " * 68 + "║")
-    print("║" + "  REVERSI NN EVALUATION SYSTEM — QUICK START".center(68) + "║")
+    print("║" + "  REVERSI NN EVALUATION SYSTEM - QUICK START".center(68) + "║")
     print("║" + " " * 68 + "║")
     print("╚" + "=" * 68 + "╝")
 

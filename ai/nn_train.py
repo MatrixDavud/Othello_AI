@@ -1,21 +1,7 @@
-"""
-nn_train.py
------------
-Training pipeline for the neural network evaluation function.
+"""Neural network training pipeline.
 
-This module:
-  1. Generates training data using Minimax + heuristic evaluation
-  2. Trains the neural network to mimic the heuristic evaluator
-  3. Saves checkpoints frequently to prevent loss from interruptions
-  4. Supports resuming training from checkpoints
-
-The training data comes from self-play using the existing Minimax AI,
-with board positions labeled by their heuristic evaluation scores.
-
-Features for reliability:
-  - Checkpoints saved every N epochs
-  - Checkpoint metadata (epoch, losses) saved
-  - Resume capability from last checkpoint
+Generates training data from Minimax games, trains the network to mimic
+heuristic evaluator, saves checkpoints, and supports resume.
 """
 
 import os

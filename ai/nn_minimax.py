@@ -1,15 +1,6 @@
-"""
-nn_minimax.py
--------------
-Minimax with Alpha-Beta pruning using neural network evaluation.
+"""Minimax with Alpha-Beta pruning using neural network evaluation.
 
-This module provides the same minimax algorithm as ai/minimax.py,
-but uses the neural network evaluator instead of the heuristic one.
-
-This is an optional feature for comparing the two evaluation methods.
-
-NOTE: This code is adapted from ai/minimax.py. We copy the logic here
-to avoid modifying the original file, as per the project constraints.
+Uses the neural network evaluator instead of the heuristic evaluator.
 """
 
 import math
@@ -34,16 +25,16 @@ def minimax_nn(board, depth, alpha, beta, maximizing_player, scale=100.0):
 
     Parameters
     ----------
-    board             : dict  {(col, row): 'B'/'W'} — current board state
-    depth             : int   — how many more plies to search (0 = evaluate now)
-    alpha             : float — best score the maximiser can guarantee so far
-    beta              : float — best score the minimiser can guarantee so far
-    maximizing_player : bool  — True when it is the AI's (White) turn
-    scale             : float — scaling factor for NN output (default: 100.0)
+    board             : dict  {(col, row): 'B'/'W'} - current board state
+    depth             : int   - how many more plies to search (0 = evaluate now)
+    alpha             : float - best score the maximiser can guarantee so far
+    beta              : float - best score the minimiser can guarantee so far
+    maximizing_player : bool  - True when it is the AI's (White) turn
+    scale             : float - scaling factor for NN output (default: 100.0)
 
     Returns
     -------
-    float — the minimax score of this position (from AI/'W' perspective)
+    float - the minimax score of this position (from AI/'W' perspective)
     """
     # Base cases
     if depth == 0 or is_game_over(board):

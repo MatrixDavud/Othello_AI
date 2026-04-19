@@ -1,16 +1,7 @@
-"""
-game_wrapper.py
----------------
-A thin, functional wrapper around reversi_logic.Reversi.
+"""Game interface wrapper around reversi_logic.Reversi.
 
-Purpose: provide a simple, stable interface that the rest of the project
-(minimax, GUI, main) can depend on, without caring about the internal
-GameState namedtuple or Reversi class details.
-
-All functions operate on plain board dicts  {(col, row): 'B'/'W'}
-so that the AI layer never needs to import namedtuples or class internals.
-
-Players are always passed as the string 'B' (Black) or 'W' (White).
+Provides simple functional interface using plain board dicts {(col, row): 'B'/'W'}.
+No need to work with GameState namedtuples or Reversi class internals.
 """
 
 import copy
@@ -60,7 +51,7 @@ def apply_move(board, move, player):
 
     Returns
     -------
-    new_board : dict  — updated board with the move applied and pieces flipped.
+    new_board : dict  - updated board with the move applied and pieces flipped.
     """
     if(move == None):
         return board.copy()  # No move, return unchanged board
@@ -80,7 +71,7 @@ def apply_move(board, move, player):
 def is_game_over(board):
     """
     The game is over when NEITHER player has any legal move.
-    (If only one player has no moves, that player must pass — the game
+    (If only one player has no moves, that player must pass - the game
     continues until both are stuck.)
 
     Returns

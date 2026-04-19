@@ -1,16 +1,8 @@
-"""
-main.py
--------
-Demonstration of the Minimax AI for Reversi.
+"""Demonstration of Minimax AI for Reversi.
 
-Shows:
-  1. The starting board
-  2. The AI's chosen first move (as White — but White doesn't move first,
-     so we simulate one Black move first to give the AI a proper position)
-  3. A short automated game to depth 4 to verify everything works end-to-end.
+Shows starting board, AI's first move, and a sample automated game.
 
-Run with:
-    python main.py
+Run:  python main.py
 """
 
 from game.game_wrapper import (
@@ -44,7 +36,7 @@ def print_board(board):
 
 def demo_first_move():
     print("=" * 50)
-    print("DEMO 1 — Starting position & AI's first move")
+    print("DEMO 1 - Starting position & AI's first move")
     print("=" * 50)
 
     board, first_player = get_initial_board()
@@ -55,7 +47,7 @@ def demo_first_move():
     black_moves = get_valid_moves(board, HUMAN_PLAYER)
     print(f"Black's legal moves: {black_moves}")
 
-    # Black picks its first legal move (index 0 — just for demonstration)
+    # Black picks its first legal move (index 0 - just for demonstration)
     black_choice = black_moves[0]
     print(f"Black plays: {black_choice}")
     board = apply_move(board, black_choice, HUMAN_PLAYER)
@@ -81,7 +73,7 @@ def demo_first_move():
 
 def demo_auto_game(depth=4, max_turns=60):
     print("=" * 50)
-    print(f"DEMO 2 — Automated game (depth={depth})")
+    print(f"DEMO 2 - Automated game (depth={depth})")
     print("=" * 50)
 
     board, current_player = get_initial_board()
@@ -91,7 +83,7 @@ def demo_auto_game(depth=4, max_turns=60):
         moves = get_valid_moves(board, current_player)
 
         if not moves:
-            print(f"Turn {turn + 1}: {current_player} has no moves — passes.")
+            print(f"Turn {turn + 1}: {current_player} has no moves - passes.")
             # Switch player without applying a move
             current_player = 'W' if current_player == 'B' else 'B'
             continue

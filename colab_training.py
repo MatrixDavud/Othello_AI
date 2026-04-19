@@ -1,15 +1,7 @@
 #!/usr/bin/env python3
-"""
-colab_training_setup.py
-------------------------
-One-file Colab training setup.
+"""One-file Colab training setup.
 
-This script contains everything you need to train on Google Colab.
-Copy it to a Colab cell and run.
-
-Make sure you've already:
-1. Uploaded your Othello_AI folder (or zip)
-2. Unzipped it if needed: !unzip Othello_AI.zip
+Copy to a Colab cell. Requires Othello_AI folder uploaded and unzipped.
 """
 
 # ============================================================================

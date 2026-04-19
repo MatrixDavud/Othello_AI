@@ -1,17 +1,8 @@
-"""
-nn_model.py
------------
-Neural network model for Reversi board evaluation.
+"""Convolutional neural network for Reversi board evaluation.
 
-Architecture:
-  - Input: (2, 8, 8) — two channels for White and Black pieces
-  - 2-3 convolutional layers with ReLU activation
-  - Flattening and fully connected layers
-  - Output: single scalar in [-1, 1] via Tanh activation
-
-The output represents board quality from the AI's (White/'W') perspective:
-  - Positive = good for White
-  - Negative = good for Black
+Input: (2, 8, 8) - two channels for White and Black pieces
+Output: scalar in [-1, 1] (Positive = good for White, Negative = good for Black)
+Architecture: 3 conv layers, 2 fully connected layers.
 """
 
 import torch

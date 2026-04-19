@@ -31,7 +31,7 @@ ai/
 test_nn_system.py        # Comprehensive testing script
 ```
 
-## 🔧 Architecture
+## Architecture
 
 ### Neural Network (OthelloNet)
 
@@ -85,7 +85,7 @@ This approach ensures the NN learns from strategically meaningful positions.
 The model is trained to minimize the difference between its output and the heuristic
 evaluator's output for the same board positions.
 
-## 🚀 Usage Guide
+## Usage Guide
 
 ### 1. Train the Neural Network Model
 
