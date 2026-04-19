@@ -1,4 +1,4 @@
-# 🎯 Training Configuration Guide - CPU vs T4 GPU
+# Training Configuration Guide - CPU vs T4 GPU
 
 ## Parameter Comparison
 
@@ -35,7 +35,7 @@ checkpoint_interval = 10 # Less frequent saves (faster)
 
 ---
 
-### T4 GPU Standard Configuration (1 hour) ⭐ RECOMMENDED
+### T4 GPU Standard Configuration (1 hour)
 ```python
 num_games = 50           # 5x more games
 depth = 4                # Deeper search (higher quality positions)
@@ -71,7 +71,7 @@ checkpoint_interval = 10
 
 ---
 
-## 📊 Quality vs Time Tradeoff
+## Quality vs Time Tradeoff
 
 ```
 Model Quality
@@ -90,37 +90,37 @@ Model Quality
 
 ---
 
-## 🔬 Technical Analysis
+## Technical Analysis
 
 ### Why Increase Parameters on T4?
 
 #### 1. **More Games (10 → 50 → 100)**
 - **What it does**: Generates more board positions for training
-- **Quality impact**: ⬆️⬆️⬆️ Significant improvement
+- **Quality impact**: Significant improvement
 - **Speed impact**: Linear increase (5x games = 5x data gen time)
 - **Why on GPU**: Data generation runs on CPU but training is GPU-fast
 
 #### 2. **Search Depth (3 → 4)**
 - **What it does**: Minimax looks 1 ply deeper during data generation
-- **Quality impact**: ⬆️⬆️⬆️ Better strategic positions
+- **Quality impact**: Better strategic positions
 - **Speed impact**: ~2x slower data generation (exponential)
 - **Why on GPU**: Can afford slower, better-quality data
 
 #### 3. **More Epochs (50 → 100 → 150)**
 - **What it does**: Train longer on the same data
-- **Quality impact**: ⬆️ Marginal improvement (diminishing returns)
+- **Quality impact**:  Marginal improvement (diminishing returns)
 - **Speed impact**: Linear (2x epochs = 2x training time)
 - **Why on GPU**: Each epoch is ~10x faster on GPU
 
 #### 4. **Larger Batch Size (32 → 64 → 128)**
 - **What it does**: Process more samples per gradient step
-- **Quality impact**: ⬆️ Slightly smoother training
+- **Quality impact**: Slightly smoother training
 - **Speed impact**: Speedup in practice (~1.5x faster training)
 - **Why on GPU**: T4 has 16GB VRAM, can handle 128
 
 ---
 
-## ⚙️ Expected Results Per Configuration
+##  Expected Results Per Configuration
 
 ### Fast Config Results
 ```
@@ -152,7 +152,7 @@ Final model: Best possible, very strong AI
 
 ---
 
-## 🎮 Practical Performance Differences
+## Practical Performance Differences
 
 | Configuration | Evaluation Accuracy | Game Strength | Notes |
 |---------------|-------------------|--------------|-------|
@@ -163,7 +163,7 @@ Final model: Best possible, very strong AI
 
 ---
 
-## 💾 Memory Requirements
+## Memory Requirements
 
 | Parameter | CPU RAM | GPU VRAM (T4) |
 |-----------|---------|---------------|
@@ -178,7 +178,7 @@ Final model: Best possible, very strong AI
 
 ---
 
-## 🚀 Speed Comparison
+## Speed Comparison
 
 ### Data Generation (Self-play with Minimax)
 ```
@@ -207,13 +207,13 @@ Premium (100 games, 150 epochs):  ~45 min data + 5 min training = 50 min + overh
 
 ---
 
-## 🎯 Recommendation by Use Case
+## Recommendation by Use Case
 
 ### "I'm curious, want to try it"
 → Use **Fast** config (30 minutes)
 
 ### "I want a good, strong model"
-→ Use **Standard** config (1 hour) ⭐ **RECOMMENDED**
+→ Use **Standard** config (1 hour) **RECOMMENDED**
 
 ### "I want the absolute best"
 → Use **Premium** config (2.5 hours)
@@ -233,7 +233,7 @@ batch_size = 256          # If you really want to push
 
 ---
 
-## 📈 Model Architecture Upgrade (Optional)
+## Model Architecture Upgrade (Optional)
 
 If you want a larger model with T4:
 
@@ -263,7 +263,7 @@ class StrongerOthelloNet(nn.Module):
 
 ---
 
-## ✅ Final Checklist
+## Final Checklist
 
 Before starting Colab training:
 
@@ -280,15 +280,3 @@ Before starting Colab training:
 - [ ] Download model when complete
 
 ---
-
-## 💡 Pro Tips
-
-1. **Start with Standard**: It's the sweet spot
-2. **Save to Drive**: Model saves automatically
-3. **Monitor loss**: Should steadily decrease
-4. **Don't interrupt**: Checksums auto-save every 10 epochs
-5. **Download immediately**: Don't rely on Colab storage
-
----
-
-**Happy training! You'll have a stronger model in less than 3 hours.** 🚀

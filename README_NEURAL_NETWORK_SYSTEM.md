@@ -4,13 +4,13 @@ README_NEURAL_NETWORK_SYSTEM.md
 
 # Neural Network Evaluation System for Reversi AI
 
-## 📋 Overview
+## Overview
 
 This extension adds a **deep learning-based evaluation system** to the Reversi AI project,
 without modifying any existing code. The system trains a convolutional neural network (CNN)
 to evaluate board positions, providing a drop-in replacement for the heuristic evaluator.
 
-## 🎯 Key Features
+## Key Features
 
 - **Parallel AI System**: Keeps the original Minimax + heuristic system intact
 - **Deep Learning**: PyTorch-based CNN for position evaluation
@@ -18,7 +18,7 @@ to evaluate board positions, providing a drop-in replacement for the heuristic e
 - **Compatible Architecture**: Neural network evaluation works with the game framework
 - **Modular Design**: Clean separation of concerns across multiple files
 
-## 📁 New Files Created
+## New Files Created
 
 ```
 ai/
@@ -178,7 +178,7 @@ Expected output includes:
 - Move selection comparison
 - Full game playthrough with board states
 
-## 📊 Performance Characteristics
+## Performance Characteristics
 
 ### Training Time
 - CPU: ~5-10 minutes for 10 games, 50 epochs
@@ -193,7 +193,7 @@ Expected output includes:
 - Validation loss typically converges in 30-40 epochs
 - NN learns to approximate heuristic evaluation with high correlation
 
-## 🔄 Comparison: Heuristic vs NN Evaluation
+## Comparison: Heuristic vs NN Evaluation
 
 ### Heuristic Evaluator (`ai.minimax.evaluate`)
 ✓ Fast (instant calculation)
@@ -209,7 +209,7 @@ Expected output includes:
 ✗ Requires GPU for optimal performance
 ✗ Less interpretable ("black box")
 
-## 🔗 Integration with Existing Code
+## Integration with Existing Code
 
 The neural network system is **completely non-invasive**:
 
@@ -227,7 +227,7 @@ The neural network system is **completely non-invasive**:
 
 All functionality is in new files only.
 
-## 📦 Dependencies
+## Dependencies
 
 The new system requires:
 - **torch** (PyTorch)
@@ -244,7 +244,7 @@ Or with CUDA support:
 pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
 ```
 
-## 🎓 How It Works: Step by Step
+## How It Works: Step by Step
 
 1. **Board Representation** (nn_utils.py)
    ```
@@ -273,7 +273,7 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
    Minimax algorithm (same as original) but calls evaluate_with_nn() instead
    ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 ### "Model file not found at ai/othello_model.pth"
 **Solution**: Train the model first:
@@ -306,7 +306,7 @@ print(f"GPU available: {torch.cuda.is_available()}")
 - Reduce amount of training data
 - Use smaller model (fewer filters/layers)
 
-## 📈 Future Improvements
+## Future Improvements
 
 Possible enhancements:
 
@@ -332,7 +332,7 @@ Possible enhancements:
    - Group normalization
    - For different training stability
 
-## 📞 API Reference
+## API Reference
 
 ### nn_utils.py
 
@@ -382,11 +382,3 @@ minimax_nn(board, depth, alpha, beta, maximizing_player, scale=100.0) → float
 get_best_move_nn(board, depth=5, scale=100.0) → (int, int) or None
 ```
 
-## 📝 License & Attribution
-
-This neural network system was designed to extend the existing Reversi AI
-without modifying the original codebase. All files are new additions.
-
----
-
-**For questions or issues, refer to the test_nn_system.py for usage examples.**
