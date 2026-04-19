@@ -109,8 +109,8 @@ def train_model(
     """
     Train the OthelloNet model on the generated data.
 
-    Parameters
-    ----------
+    Parameters:
+    -----------------------
     boards : list of dict
         Board states
     scores : list of float
